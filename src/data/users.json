@@ -1,1 +1,38 @@
-[{"id":1,"name":"Alice Smith","email":"alice@al.com"},{"id":2,"name":"Bob Johnson","email":"bob@b.com"},{"id":3,"name":"Charlie Brown","email":"fdf@d.co"},{"id":4,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":5,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":6,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":7,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":8,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":9,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":10,"name":"fejb","email":"bjk","address":"bb","phone":77},{"id":11,"name":"VSCODE","email":"vs@c.ode","address":"random","phone":988}]
+[
+  {
+    "id": 1,
+    "name": "Alice Smith",
+    "email": "alice@al.com"
+  },
+  {
+    "id": 2,
+    "name": "Bob Johnson",
+    "email": "bob@b.com"
+  },
+  {
+    "id": 3,
+    "name": "Charlie Brown",
+    "email": "fdf@d.co"
+  },
+  {
+    "id": 4,
+    "name": "fejb",
+    "email": "bjk",
+    "address": "bb",
+    "phone": 77
+  },
+  {
+    "id": 5,
+    "name": "aliceinBOrderland",
+    "email": "bjk",
+    "address": "bb",
+    "phone": 77
+  },
+  {
+    "id": 11,
+    "name": "VSCODE",
+    "email": "vs@c.ode",
+    "address": "random",
+    "phone": 988
+  }
+]
