@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .highlight {
+        background: yellow;
+        color: inherit;
+        border-radius: 0.15rem;
+        padding: 0 0.15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="workspace" id="workspace" data-theme="light">
+      <div class="page">
+        <div class="top-bar">
+          <div>
+            <h1>MRI Brain Report</h1>
+            <p class="subtitle">
+              Patient: John Doe &nbsp; | &nbsp; Date: July 18, 2026
+            </p>
+          </div>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+          >
+            🌙 Dark mode
+          </button>
+        </div>
+
+        <hr />
+
+        <h2>Clinical History</h2>
+
+        <p>
+          Patient presents with recurrent headaches associated with intermittent
+          dizziness. MRI examination was performed without intravenous contrast.
+        </p>
+
+        <h2>Technique</h2>
+
+        <p>
+          Multiplanar, multisequence MRI of the brain was obtained including
+          <span class="highlight">T1</span>,
+          <span class="highlight">T2</span>,
+          <span class="highlight">FLAIR</span>,
+          <span class="highlight">DWI</span> and ADC sequences.
+        </p>
+
+        <h2>Findings</h2>
+
+        <p>
+          No evidence of acute infarction, intracranial hemorrhage or
+          space-occupying lesion. Ventricular system is normal in size and
+          configuration. Basal cisterns remain patent.
+        </p>
+
+        <ul>
+          <li>No midline shift.</li>
+          <li>No abnormal enhancement.</li>
+          <li>Normal posterior fossa structures.</li>
+          <li>Mild mucosal thickening within the maxillary sinuses.</li>
+        </ul>
+
+        <h2>Impression</h2>
+
+        <p>
+          Very important issue found in knee. Mild chronic sinus
+          inflammatory changes.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const workspace = document.getElementById("workspace");
+      const toggle = document.getElementById("themeToggle");
+
+      const applyTheme = (theme) => {
+        workspace.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        toggle.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+        toggle.setAttribute("aria-pressed", String(isDark));
+      };
+
+      const storedTheme = localStorage.getItem("doc-theme");
+      const initialTheme = storedTheme || "light";
+      applyTheme(initialTheme);
+
+      toggle.addEventListener("click", () => {
+        const nextTheme =
+          workspace.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("doc-theme", nextTheme);
+        applyTheme(nextTheme);
+      });
+    </script>
+  </body>
+</html>
