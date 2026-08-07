@@ -159,6 +159,247 @@ server.tool(
 
 /**
  * ======================
+ * FIND AND REPLACE TOOL
+ * ======================
+ * This tool finds and replaces text in a file.
+ */
+server.tool(
+  "find-replace",
+  "Find and replace text in a string",
+  {
+    find: z.string(),
+    replace: z.string(),
+  },
+  {
+    title: "Find and Replace",
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: true,
+  },
+  async (params) => {
+    try {
+      const text = await fs.readFile("./src/data/testing.html", "utf-8");
+      const updatedText = text.replace(new RegExp(params.find, "g"), params.replace);
+      await fs.writeFile("./src/data/testing.html", updatedText);
+      return { content: [{ type: "text", text: "Text updated successfully" }] };
+    } catch {
+      return { content: [{ type: "text", text: "Failed to update text" }] };
+    }
+  }
+);
+
+
+server.tool(
+  "read-file",
+  "Read the contents of a file.",
+  {
+    file: z.string().describe("Path to the file to read."),
+  },
+  {
+    title: "Read File",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: true,
+  },
+  async ({ file }) => {
+    try {
+      const content = await fs.readFile(file, "utf8");
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: content,
+          },
+        ],
+      };
+    } catch (err) {
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Failed to read '${file}'. ${
+              err instanceof Error ? err.message : ""
+            }`,
+          },
+        ],
+      };
+    }
+  }
+);
+
+server.tool(
+  "write-file",
+  "Write text to a file.",
+  {
+    file: z.string(),
+    content: z.string(),
+  },
+  {
+    title: "Write File",
+    readOnlyHint: false,
+    destructiveHint: true,
+    idempotentHint: false,
+    openWorldHint: true,
+  },
+  async ({ file, content }) => {
+    try {
+      await fs.writeFile(file, content, "utf8");
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Successfully updated ${file}.`,
+          },
+        ],
+      };
+    } catch (err) {
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Failed to write '${file}'. ${
+              err instanceof Error ? err.message : ""
+            }`,
+          },
+        ],
+      };
+    }
+  }
+);
+
+// server.tool(
+//   "styling",
+//   "Restyle an HTML document based on a natural language request.",
+//   {
+//     whatToStyle: z.string().describe("The element or section to style"),
+//     howToStyle: z
+//       .string()
+//       .describe("Description of the desired appearance"),
+//   },
+//   {
+//     title: "Styling",
+//     readOnlyHint: false,
+//     destructiveHint: false,
+//     idempotentHint: false,
+//     openWorldHint: true,
+//   },
+//   async ({ whatToStyle, howToStyle }) => {
+//     try {
+//       const html = await fs.readFile("./src/data/testing.html", "utf8");
+
+//       const prompt = `
+// You are an expert UI/UX designer and frontend engineer.
+
+// Modify the HTML below.
+
+// Requirements:
+// - Only modify styling.
+// - Keep the HTML valid.
+// - Preserve existing functionality.
+// - Use modern CSS.
+// - Do not remove content.
+// - Return ONLY the updated HTML.
+
+// Style this:
+// ${whatToStyle}
+
+// Requested style:
+// ${howToStyle}
+
+// HTML:
+// ${html}
+// `;
+
+//       const response = await openai.responses.create({
+//         model: "gpt-4.1",
+//         input: prompt,
+//       });
+
+//       const updatedHtml = response.output_text;
+
+//       await fs.writeFile(
+//         "./src/data/testing.html",
+//         updatedHtml,
+//         "utf8"
+//       );
+
+//       return {
+//         content: [
+//           {
+//             type: "text",
+//             text: "HTML updated successfully.",
+//           },
+//         ],
+//       };
+//     } catch (err) {
+//       console.error(err);
+
+//       return {
+//         content: [
+//           {
+//             type: "text",
+//             text: "Failed to update HTML.",
+//           },
+//         ],
+//       };
+//     }
+//   }
+// );
+
+server.tool(
+  "list-files",
+  "List files and folders inside a directory.",
+  {
+    directory: z.string().default("."),
+  },
+  {
+    title: "List Files",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
+  async ({ directory }) => {
+    try {
+      const entries = await fs.readdir(directory, {
+        withFileTypes: true,
+      });
+
+      const result = entries.map((entry) => ({
+        name: entry.name,
+        type: entry.isDirectory() ? "directory" : "file",
+      }));
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(result, null, 2),
+          },
+        ],
+      };
+    } catch (err) {
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Failed to list '${directory}'. ${
+              err instanceof Error ? err.message : ""
+            }`,
+          },
+        ],
+      };
+    }
+  }
+);
+
+
+/**
+ * ======================
  * DATABASE FUNCTIONS
  * ======================
  * These functions handle reading/writing user data

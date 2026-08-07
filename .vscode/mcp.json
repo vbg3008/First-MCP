@@ -1,20 +1,13 @@
 {
-	"servers": {
-		"my-mcp-server-7ed53ea2": {
-			"type": "stdio",
-			"command": "node",
-			"args": [
-				"dist/server.js"
-			],
-			"cwd": "${workspaceFolder}",
-			// "dev": {
-			// 	"watch": "dist/**/*.js",
-			// 	"debug": {
-			// 		"type": "node"
-			// 	}
-			// }
-
-		}
-	},
-	"inputs": []
+  "servers": {
+    "vbg-mcp": {
+      "type": "stdio",
+      // "command": "npm",
+      // "args": ["run", "server:dev"],
+      "command": "node",
+      "args": ["dist/server.js"],
+      "cwd": "${workspaceFolder}"
+    }
+  },
+  "inputs": []
 }

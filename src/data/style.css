@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+  --background: #f4f7fb;
+  --surface: #ffffff;
+  --surface-strong: #eef3f8;
+  --text-primary: #10253f;
+  --text-secondary: #4c627d;
+  --border: #d6e0ea;
+  --accent: #3b82f6;
+  --accent-contrast: #ffffff;
+  --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+.workspace[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #07111f;
+  --surface: #101c2f;
+  --surface-strong: #16253a;
+  --text-primary: #f2f7ff;
+  --text-secondary: #a8bbd2;
+  --border: #2b405d;
+  --accent: #8ab4ff;
+  --accent-contrast: #07111f;
+  --shadow: 0 20px 45px rgba(2, 8, 23, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.workspace {
+  min-height: 100vh;
+  padding: 32px 20px;
+  background: var(--background);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.page {
+  width: min(900px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+h1,
+h2 {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin-top: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0 24px;
+}
+
+p,
+li {
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+ul {
+  padding-left: 20px;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page {
+    padding: 24px 20px;
+  }
+}

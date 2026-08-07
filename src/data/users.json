@@ -34,5 +34,54 @@
     "email": "vs@c.ode",
     "address": "random",
     "phone": 988
+  },
+  {
+    "id": 7,
+    "name": "vbgggg",
+    "email": "vbgggg@pune.example",
+    "address": "Pune",
+    "phone": 9999999999
+  },
+  {
+    "id": 8,
+    "name": "new user",
+    "email": "newuser@example.com",
+    "address": "Unknown",
+    "phone": 1234567890
+  },
+  {
+    "id": 9,
+    "name": "Eva Walker",
+    "email": "eva.walker@example.com",
+    "address": "Mumbai",
+    "phone": 9876501234
+  },
+  {
+    "id": 10,
+    "name": "Frank Lee",
+    "email": "frank.lee@example.com",
+    "address": "Delhi",
+    "phone": 8765401234
+  },
+  {
+    "id": 12,
+    "name": "Grace Patel",
+    "email": "grace.patel@example.com",
+    "address": "Bangalore",
+    "phone": 7654301234
+  },
+  {
+    "id": 13,
+    "name": "Harsh Kumar",
+    "email": "harsh.kumar@example.com",
+    "address": "Hyderabad",
+    "phone": 6543201234
+  },
+  {
+    "id": 14,
+    "name": "Isha Reddy",
+    "email": "isha.reddy@example.com",
+    "address": "Chennai",
+    "phone": 5432101234
   }
 ]
